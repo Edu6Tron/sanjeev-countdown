@@ -1,0 +1,38 @@
+:root {
+  /* Palette — Obsidian & Warm Brass (WCAG AA/AAA verified) */
+  --bg-canvas: #0E0E10;
+  --bg-surface: #151518;
+  --bg-subtle: #1C1C21;
+
+  --border-hairline: #27272C;
+  --border-strong: #3A3A42;
+
+  --ink-primary: #F2F0EB;
+  --ink-secondary: #A8A59D;
+  --ink-muted: #8B8880;
+
+  --accent: #D4A359;
+  --accent-hover: #E0B470;
+  --accent-ink: #12110E;
+
+  --status-ok: #7FB685;
+  --status-error: #E88484;
+  --status-error-bg: rgba(232, 132, 132, 0.08);
+
+  /* Typography */
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas,
+    monospace;
+
+  /* Spacing & Layout */
+  --container-max: 820px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+
+  /* Quiet Motion */
+  --transition-fast: 160ms ease-out;
+  --transition-progress: 400ms ease-out;
+}

@@ -4,19 +4,44 @@ import react from "@vitejs/plugin-react";
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, ".", "");
 
+  const supabaseUrl =
+    env.VITE_SUPABASE_URL ||
+    env.NEXT_PUBLIC_SUPABASE_URL ||
+    env.SUPABASE_URL ||
+    "";
+
+  const supabaseKey =
+    env.VITE_SUPABASE_PUBLISHABLE_KEY ||
+    env.VITE_SUPABASE_ANON_KEY ||
+    env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
+    env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+    env.SUPABASE_PUBLISHABLE_KEY ||
+    env.SUPABASE_ANON_KEY ||
+    "";
+
   return {
     plugins: [react()],
     define: {
-      "import.meta.env.VITE_SUPABASE_URL": JSON.stringify(
-        env.NEXT_PUBLIC_SUPABASE_URL || env.SUPABASE_URL || "",
-      ),
-      "import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY": JSON.stringify(
-        env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
-          env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
-          env.SUPABASE_PUBLISHABLE_KEY ||
-          env.SUPABASE_ANON_KEY ||
-          "",
-      ),
+      "import.meta.env.VITE_SUPABASE_URL": JSON.stringify(supabaseUrl),
+      "import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY": JSON.stringify(supabaseKey),
+    },
+    build: {
+      rollupOptions: {
+        output: {
+          manualChunks(id) {
+            if (id.includes("node_modules/@supabase")) {
+              return "vendor-supabase";
+            }
+            if (
+              id.includes("node_modules/react") ||
+              id.includes("node_modules/react-dom")
+            ) {
+              return "vendor-react";
+            }
+            return undefined;
+          },
+        },
+      },
     },
   };
 });
